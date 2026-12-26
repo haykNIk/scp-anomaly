@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCP Anomaly — Minecraft-сервер с мини-играми SCP</title>
+  <meta name="author" content="CreCherk">
+  <meta name="description" content="SCP Anomaly — Minecraft-сервер с мини-играми в тематике SCP. Главная фишка — SCP: Secret Laboratory, а также паркур, захват SCP-объектов, SCP-682 и SCP-096.">
+  <meta property="og:title" content="SCP Anomaly — Minecraft-сервер SCP">
+  <meta property="og:description" content="Мини-игры в атмосфере Фонда SCP: SCP: Secret Laboratory, паркур, захват объектов, SCP-682 и SCP-096.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SCP Anomaly — Minecraft-сервер SCP">
+  <meta name="twitter:description" content="Мини-игры в атмосфере Фонда SCP: SCP: Secret Laboratory, паркур, захват объектов, SCP-682 и SCP-096.">
+
+  <link rel="preload" as="image" href="images/anomaly-logo.png">
+  <link rel="stylesheet" href="css/styles-DIULjgAX.css">
+  <link rel="icon" href="images/anomaly-logo.png" type="image/png">
+
+  <style>
+    /* Локальный шрифт в стиле Minecraft */
+    @font-face {
+      font-family: 'Minecraft';
+      src: url('css/minecraft.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    /* Пиксельный шрифт для заголовков, кнопок, навигации и .font-pixel */
+    h1, h2, h3,
+    button,
+    nav a,
+    .btn-ghost,
+    .join-btn,
+    .expand-btn,
+    .font-pixel,
+    .font-head {
+      font-family: 'Minecraft', monospace !important;
+      letter-spacing: 0.04em;
+    }
+
+    /* Читаемый шрифт для основного текста */
+    body,
+    p {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+<div class="min-h-screen text-foreground">
+  <div class="pointer-events-none fixed inset-0 z-0 scanlines"></div>
+
+  <header class="sticky top-0 z-30 border-b border-border/80 bg-background/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
+    <a class="flex items-center gap-3" href="index.html">
+      <img src="images/anomaly-logo.png" alt="Логотип SCP Anomaly" width="40" height="40" class="pixelated h-10 w-10">
+      <span class="text-sm tracking-widest">[ЗАСЕКРЕЧЕНО]</span>
+    </a>
+
+    <div class="search-wrap">
+      <input
+        id="site-search"
+        type="search"
+        class="search-input"
+        placeholder="Поиск по сайту…"
+        aria-label="Поиск по сайту"
+        autocomplete="off"
+      >
+      <div id="search-results" class="search-results" hidden></div>
+    </div>
+
+    <nav class="ml-auto flex flex-wrap gap-2">
+      <a href="#minigames" class="btn-ghost inline-block px-3 py-2 text-sm font-medium text-foreground">Мини-игры</a>
+      <a href="#gallery" class="btn-ghost inline-block px-3 py-2 text-sm font-medium text-foreground">Галерея</a>
+      <a href="#rules" class="btn-ghost inline-block px-3 py-2 text-sm font-medium text-foreground">Правила</a>
+      <a href="#events" class="btn-ghost inline-block px-3 py-2 text-sm font-medium text-foreground">События</a>
+      <a href="#contact" class="btn-ghost inline-block px-3 py-2 text-sm font-medium text-foreground">Связь</a>
+      <a class="btn-ghost inline-block px-3 py-2 text-sm font-medium text-foreground" href="help.html">Помощь</a>
+    </nav>
+  </div>
+  </header>
+
+  <main class="relative z-10 mx-auto max-w-6xl px-4">
+
+    <section class="flex flex-col items-center py-14 text-center">
+      <img src="images/anomaly-logo.png" alt="SCP Anomaly" width="192" height="192" class="pixelated h-40 w-40 sm:h-48 sm:w-48">
+      <h1 class="font-head mt-8 text-base leading-8 sm:text-2xl sm:leading-10">ДОБРО ПОЖАЛОВАТЬ НА SCP ANOMALY</h1>
+      <div class="mt-8 max-w-[800px] space-y-5 text-left text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8">
+        <p>SCP Anomaly — это Minecraft-сервер с мини-играми в тематике SCP. Здесь есть как знакомые режимы, которые вы могли видеть на других проектах, так и новые, авторские. Главная фишка сервера — SCP: Secret Laboratory, воссозданная в атмосфере Фонда.</p>
+        <p>Где-то в глубине комплекса снова сработала тревога. Коридоры залил красный свет, двери камер открылись не туда, куда должны были. Учёные, охрана, D-класс — все оказались в одной истории, и у каждого своя роль. Попробуйте себя в каждой из них.</p>
+        <p>А если захочется чего-то другого — вас ждут и другие режимы. У каждого своя атмосфера, свои правила и свой способ проверить, насколько крепки ваши нервы. Здесь каждый найдёт что-то своё.</p>
+        <p>Сервер активно развивается. Мы добавляем новые механики и стараемся сделать SCP Anomaly местом, куда хочется возвращаться.</p>
+      </div>
+      <p class="font-head my-10 max-w-[800px] text-xs leading-7 text-destructive sm:text-sm sm:leading-8">Заходите, осматривайтесь, пробуйте. Двери открыты — осталось только сделать первый шаг.</p>
+      <button class="join-btn px-10 py-4 text-base font-semibold tracking-[0.2em] text-foreground">ПРИСОЕДИНИТЬСЯ</button>
+    </section>
+
+    <div class="h-px w-full bg-border"></div>
+
+    <section id="minigames" class="py-14">
+      <div class="mb-8">
+        <h2 class="font-head text-sm leading-7 sm:text-lg">МИНИ-ИГРЫ</h2>
+        <div class="mt-4 h-px w-16 bg-destructive/70"></div>
+      </div>
+
+      <div class="space-y-12">
+
+        <article class="border-2 border-[oklch(0.82_0.01_250)] bg-card/60 shadow-[0_0_24px_oklch(0.82_0.01_250/0.25)]">
+          <img src="images/mode-scpsl-YEps2Lbi.png" alt="SCP: Secret Laboratory" loading="lazy" class="pixelated h-auto w-full">
+          <div class="space-y-4 p-6 sm:p-8">
+            <p class="text-[10px] tracking-[0.25em] text-[oklch(0.82_0.01_250)]">ОСНОВНОЙ РЕЖИМ</p>
+            <h3 class="font-head leading-8 text-base sm:text-xl">SCP: Secret Laboratory</h3>
+            <div class="mode-desc space-y-4">
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm sm:text-base">Комплекс Фонда живёт по расписанию до той секунды, пока расписание не обрывается. Свет становится красным, двери запираются не там, где нужно, и голос системы оповещения произносит слово «утечка». С этого момента уровни перестают быть безопасными.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm sm:text-base">Вы можете очнуться D-классом в камере без имени, учёным с ключ-картой и слишком большими знаниями, охранником, которому приказано удержать зону, или тем, что содержалось за толстым стеклом. Лёгкая зона, тяжёлая зона, зона содержания — каждая проверяет вас по-своему.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm sm:text-base">Ключ-карты открывают путь и одновременно решают, кто выйдет первым. Кто-то ищет лифт наверх, кто-то — просто ещё одну минуту тишины.</p>
+            </div>
+            <button class="expand-btn btn-ghost px-4 py-1.5 text-sm text-foreground">Свернуть ▲</button>
+          </div>
+        </article>
+
+        <article class="grid items-start border border-border bg-card/40 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <img src="images/mode-parkour-Dbh8dDiG.png" alt="Паркур: Подъём" loading="lazy" class="pixelated h-auto w-full">
+          <div class="space-y-4 p-5">
+            <p class="text-[10px] tracking-[0.25em] text-destructive/80">ИСПЫТАНИЕ</p>
+            <h3 class="font-head leading-8 text-xs sm:text-sm">Паркур: Подъём</h3>
+            <div class="mode-desc space-y-4">
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Труба уходит вверх настолько, что верха не видно. Снизу поднимается ядовитая жидкость — медленно, ровно, без злобы, просто как расписание.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Выступы узкие, ржавые и расположены так, будто их ставили не для людей. Считается только время: пока вы думаете, уровень растёт. Наверху что-то есть — по крайней мере, так говорят те, кто вернулся.</p>
+            </div>
+            <button class="expand-btn btn-ghost px-4 py-1.5 text-sm text-foreground">Свернуть ▲</button>
+          </div>
+        </article>
+
+        <article class="grid items-start border border-border bg-card/40 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <img src="images/mode-capture-CHDC_4X3.png" alt="Захват SCP-объектов" loading="lazy" class="pixelated h-auto w-full">
+          <div class="space-y-4 p-5">
+            <p class="text-[10px] tracking-[0.25em] text-destructive/80">КОМАНДНЫЙ РЕЖИМ</p>
+            <h3 class="font-head leading-8 text-xs sm:text-sm">Захват SCP-объектов</h3>
+            <div class="mode-desc space-y-4">
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Захват SCP-объектов — это командный режим, где игроки делятся на две стороны: отряд Фонда и сам SCP-объект.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Задача отряда — выследить, ослабить и поместить аномалию в мобильную камеру содержания. Задача объекта — не дать себя поймать, используя уникальные способности, ловушки и знание комплекса.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Отряд получает специальное снаряжение: станнеры, содержащие гранаты и сканеры аномальной активности. Объект, в свою очередь, может маскироваться, телепортироваться между зонами и наносить точечные удары из тени.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Победа отряда — доставить камеру в зону содержания. Победа объекта — уничтожить отряд или продержаться до истечения времени. Каждый раунд — это напряжённая охота, где одна ошибка стоит свободы. Или жизни.</p>
+            </div>
+            <button class="expand-btn btn-ghost px-4 py-1.5 text-sm text-foreground">Свернуть ▲</button>
+          </div>
+        </article>
+
+        <article class="grid items-start border border-border bg-card/40 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <img src="images/mode-682-BvGU91gz.png" alt="Битва с SCP-682" loading="lazy" class="pixelated h-auto w-full">
+          <div class="space-y-4 p-5">
+            <p class="text-[10px] tracking-[0.25em] text-destructive/80">АСИММЕТРИЧНЫЙ РЕЖИМ</p>
+            <h3 class="font-head leading-8 text-xs sm:text-sm">Битва с SCP-682</h3>
+            <div class="mode-desc space-y-4">
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Битва с SCP-682 — это асимметричный режим, где один из игроков становится неуязвимой рептилией, а все остальные — сотрудниками комплекса, пытающимися её сдержать.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">У рептилии одна цель: вырваться из комплекса и уничтожить каждого, кто попадётся на пути. Она не может умереть — её можно лишь замедлить, оглушить или на время обездвижить.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Задача сотрудников — использовать всё, что есть в арсенале Фонда: тяжёлое вооружение, станнеры, ловушки, турникеты и знание зон комплекса, чтобы не дать рептилии прорваться к выходу. Каждая секунда задержки приближает победу, каждая ошибка — приближает катастрофу.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Сможет ли комплекс удержать то, что удержать невозможно, — или SCP-682 вырвется наружу и устроит бойню?</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Не поняли механику? Полное описание — на этой странице.</p>
+            </div>
+            <button class="expand-btn btn-ghost px-4 py-1.5 text-sm text-foreground">Свернуть ▲</button>
+          </div>
+        </article>
+
+        <article class="grid items-start border border-border bg-card/40 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <img src="images/mode-096-BCvI_wBl.png" alt="Прятки с SCP-096" loading="lazy" class="pixelated h-auto w-full">
+          <div class="space-y-4 p-5">
+            <p class="text-[10px] tracking-[0.25em] text-destructive/80">ВЫЖИВАНИЕ</p>
+            <h3 class="font-head leading-8 text-xs sm:text-sm">Прятки с SCP-096</h3>
+            <div class="mode-desc space-y-4">
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Прятки с SCP-096 — это режим на выживание и маскировку, в котором вам и вашей команде предстоит спрятаться от аномалии, которая охотится по одному единственному признаку: кто попал в её поле зрения. Раунд начинается с короткой катсцены: игроки проходят в закрытую локацию, на экране появляется изображение SCP-096 — и голос Фонда сообщает, что объект уже в пути. У вас есть несколько секунд, чтобы спрятаться.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">На локации разбросаны предметы: камни, листья, мусор, обломки. Их можно надеть на себя, чтобы слиться с окружением и стать невидимым для 096. Чем лучше вы замаскированы — тем меньше шансов, что аномалия вас заметит. Но маскировка работает не везде: в открытых зонах, на свету или при движении 096 может почувствовать вас даже сквозь укрытие.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">После сигнала начинается охота. SCP-096 выходит на локацию и в течение ограниченного времени прочёсывает территорию, реагируя на движение, свет и звук. Если он вас находит — раунд для вас закончен. Если вы выжили до конца таймера — вас эвакуирует вертолёт Фонда, и следует катсцена со стиранием памяти: вашего персонажа усыпляют, память об аномалии стирают, и вы возвращаетесь в комплекс как ни в чём не бывало.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Советы для новичков: не бегайте без необходимости, не светите фонарём, не сбивайтесь в группы — 096 реагирует на скопление. Лучшая маскировка — та, которую он не ожидает увидеть.</p>
+              <p class="leading-7 text-muted-foreground sm:leading-8 text-sm">Не поняли механику? Полное описание — на этой странице.</p>
+            </div>
+            <button class="expand-btn btn-ghost px-4 py-1.5 text-sm text-foreground">Свернуть ▲</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="gallery" class="py-14">
+      <div class="mb-8">
+        <h2 class="font-head text-sm leading-7 sm:text-lg">ГАЛЕРЕЯ</h2>
+        <p class="mt-2 text-sm text-muted-foreground">Скриншоты с сервера</p>
+        <div class="mt-4 h-px w-16 bg-destructive/70"></div>
+      </div>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <button aria-label="Скриншот 1" class="block overflow-hidden rounded-lg border border-border transition-colors hover:border-destructive/80">
+          <img src="images/gallery-1.png" alt="Скриншот с сервера 1" loading="lazy" class="aspect-video w-full object-cover">
+        </button>
+        <button aria-label="Скриншот 2" class="block overflow-hidden rounded-lg border border-border transition-colors hover:border-destructive/80">
+          <img src="images/gallery-2.png" alt="Скриншот с сервера 2" loading="lazy" class="aspect-video w-full object-cover">
+        </button>
+        <button aria-label="Скриншот 3" class="block overflow-hidden rounded-lg border border-border transition-colors hover:border-destructive/80">
+          <img src="images/gallery-3.png" alt="Скриншот с сервера 3" loading="lazy" class="aspect-video w-full object-cover">
+        </button>
+        <button aria-label="Скриншот 4" class="block overflow-hidden rounded-lg border border-border transition-colors hover:border-destructive/80">
+          <img alt="Скриншот с сервера 4" loading="lazy" class="aspect-video w-full object-cover" src="images/gallery-4.webp">
+        </button>
+        <button aria-label="Скриншот 5" class="block overflow-hidden rounded-lg border border-border transition-colors hover:border-destructive/80">
+          <img alt="Скриншот с сервера 5" loading="lazy" class="aspect-video w-full object-cover" src="images/gallery-5.webp">
+        </button>
+        <button aria-label="Скриншот 6" class="block overflow-hidden rounded-lg border border-border transition-colors hover:border-destructive/80">
+          <img alt="Скриншот с сервера 6" loading="lazy" class="aspect-video w-full object-cover" src="images/gallery-6.webp">
+        </button>
+        <button aria-label="Скриншот 7" class="block overflow-hidden rounded-lg border border-border transition-colors hover:border-destructive/80">
+          <img alt="Скриншот с сервера 7" loading="lazy" class="aspect-video w-full object-cover" src="images/gallery-7.png">
+        </button>
+        <button aria-label="Скриншот 8" class="block overflow-hidden rounded-lg border border-border transition-colors hover:border-destructive/80">
+          <img alt="Скриншот с сервера 8" loading="lazy" class="aspect-video w-full object-cover" src="images/gallery-8.png">
+        </button>
+      </div>
+      <button class="btn-ghost mt-4 px-5 py-2 text-sm text-foreground">Свернуть ▲</button>
+      <p class="mt-6 text-sm text-muted-foreground">Хотите увидеть свой скриншот здесь? Присылайте его в наш Telegram-канал: <a href="https://t.me/minecraft_scp_anomaly" target="_blank" rel="noreferrer" class="text-destructive underline underline-offset-4 hover:text-foreground">t.me/minecraft_scp_anomaly</a></p>
+    </section>
+
+    <section id="rules" class="py-14">
+      <div class="mb-8">
+        <h2 class="font-head text-sm leading-7 sm:text-lg">ПРАВИЛА СЕРВЕРА</h2>
+        <p class="mt-2 text-sm text-muted-foreground">Незнание правил не освобождает от ответственности. За нарушение — бан без предупреждения.</p>
+        <div class="mt-4 h-px w-16 bg-destructive/70"></div>
+      </div>
+      <div class="divide-y divide-border border border-border bg-card/40">
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 01</p>
+          <h3 class="mt-1 text-base font-semibold">Уважение к игрокам</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Запрещены любые оскорбления, унижения, травля, разжигание конфликтов и переход на личности. Общение должно оставаться уважительным — как в игре, так и в чате сервера и в Telegram.</p>
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 02</p>
+          <h3 class="mt-1 text-base font-semibold">Запрет на нецензурную лексику</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Мат, грубая брань и любая непристойная лексика запрещены в общем чате, голосовом чате и в Telegram-канале сервера.</p>
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 03</p>
+          <h3 class="mt-1 text-base font-semibold">Запрет на непристойный контент</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Запрещены любые непристойные материалы: скины, ники, постройки, сообщения, изображения и звуки. Всё, что нарушает этические нормы, будет удалено, а нарушитель — забанен.</p>
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 04</p>
+          <h3 class="mt-1 text-base font-semibold">Уважение к администрации</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Запрещены оскорбления, угрозы и провокации в адрес администрации, модераторов и разработчиков. Решения администрации обсуждаются только через Telegram-канал — не в общем чате.</p>
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 05</p>
+          <h3 class="mt-1 text-base font-semibold">Запрет на читы и стороннее ПО</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Использование читов, X-Ray, KillAura, Fly, автокликеров, макросов и любого другого стороннего ПО, дающего преимущество, строго запрещено. Наказание — мгновенный бан без предупреждения и без возможности обжалования.</p>
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 06</p>
+          <h3 class="mt-1 text-base font-semibold">Запрет на багоюз</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Запрещено использовать баги и уязвимости сервера для получения преимущества. Если вы нашли баг — сообщите в Telegram-канал. За сообщение о критической уязвимости — благодарность от проекта. <a href="https://t.me/minecraft_scp_anomaly" target="_blank" rel="noreferrer" class="text-destructive underline underline-offset-4 hover:text-foreground">t.me/minecraft_scp_anomaly</a></p>
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 07</p>
+          <h3 class="mt-1 text-base font-semibold">Запрет на рекламу</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Запрещена реклама других серверов, проектов, каналов и сторонних ресурсов без согласования с администрацией.</p>
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 08</p>
+          <h3 class="mt-1 text-base font-semibold">Запрет на мошенничество</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Запрещены любые попытки обмана игроков, администрации и проекта: скам, вымогательство, подделка ников администрации, выдача себя за персонал.</p>
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 09</p>
+          <h3 class="mt-1 text-base font-semibold">Запрет на гриферство</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Запрещено разрушать постройки других игроков, красть предметы, мешать игре и портить общий опыт без согласия владельца постройки. Наказание — от временного бана до постоянного, в зависимости от ущерба.</p>
+        </div>
+        <div class="p-5">
+          <p class="text-xs font-semibold tracking-widest text-destructive">ПРАВИЛО 10</p>
+          <h3 class="mt-1 text-base font-semibold">Запрет на обход наказания</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">Попытка обойти бан через другой аккаунт, VPN или смену ника приведёт к перманентному бану всех связанных аккаунтов.</p>
+        </div>
+      </div>
+      <div class="mt-6 border border-destructive/60 bg-card/60 p-5 text-sm leading-7 text-muted-foreground">
+        Незнание правил не освобождает от ответственности. Если вы считаете, что получили наказание несправедливо — напишите в наш Telegram-канал:
+        <a href="https://t.me/minecraft_scp_anomaly" target="_blank" rel="noreferrer" class="text-destructive underline underline-offset-4 hover:text-foreground">t.me/minecraft_scp_anomaly</a>.
+        Приложите скриншот или видео и подробно опишите ситуацию.
+      </div>
+    </section>
+
+    <section id="events" class="py-14">
+      <div class="mb-8">
+        <h2 class="font-head text-sm leading-7 sm:text-lg">СОБЫТИЯ</h2>
+        <div class="mt-4 h-px w-16 bg-destructive/70"></div>
+      </div>
+      <div class="space-y-5 border border-border bg-card/40 p-6">
+        <p class="text-sm leading-7 text-muted-foreground">Комплекс живёт не только по протоколам. Периодически здесь проходят события: нестандартные раунды, охоты на аномалии, совместные заходы и то, что в отчётах обычно классифицируют как «нештатные ситуации».</p>
+        <p class="text-sm leading-7 text-muted-foreground">Расписание событий, даты и условия участия публикуются в Telegram-канале. Анонс выходит там раньше, чем открывается дверь.</p>
+        <a href="https://t.me/minecraft_scp_anomaly" target="_blank" rel="noreferrer" class="btn-ghost inline-block px-3 py-2 text-sm font-medium text-foreground">СМОТРЕТЬ АНОНСЫ В TELEGRAM</a>
+      </div>
+    </section>
+
+    <section id="credits" class="py-14">
+      <div class="mb-8">
+        <h2 class="font-head text-sm leading-7 sm:text-lg">БЛАГОДАРНОСТИ</h2>
+        <p class="mt-2 text-sm text-muted-foreground">Люди, которые помогают проекту выглядеть и ощущаться так, как он ощущается.</p>
+        <div class="mt-4 h-px w-16 bg-destructive/70"></div>
+      </div>
+      <div class="space-y-5 border border-border bg-card/40 p-6">
+        <p class="text-sm leading-7 text-muted-foreground">Отдельная благодарность <span class="font-semibold text-foreground">@wwxzkq</span> за концепт-арт для SCP-173.</p>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <figure class="border border-border bg-background/40">
+            <img src="images/credits-173.png" alt="Концепт-арт SCP-173" loading="lazy" class="w-full">
+            <figcaption class="border-t border-border px-4 py-3 text-xs text-muted-foreground">SCP-173 — концепт-арт — @wwxzkq</figcaption>
+          </figure>
+          <figure class="border border-border bg-background/40">
+            <img src="images/credits-creature.png" alt="Концепт-арт аномалии" loading="lazy" class="w-full">
+            <figcaption class="border-t border-border px-4 py-3 text-xs text-muted-foreground">Концепт-арт аномалии — @wwxzkq</figcaption>
+          </figure>
+        </div>
+        <p class="text-sm leading-7 text-muted-foreground">Хотите помочь проекту? Пишите в наш Telegram-канал: <a href="https://t.me/minecraft_scp_anomaly" target="_blank" rel="noreferrer" class="text-destructive underline underline-offset-4 hover:text-foreground">t.me/minecraft_scp_anomaly</a></p>
+      </div>
+    </section>
+
+    <section id="contact" class="py-14">
+      <div class="mb-8">
+        <h2 class="font-head text-sm leading-7 sm:text-lg">СВЯЗЬ</h2>
+        <div class="mt-4 h-px w-16 bg-destructive/70"></div>
+      </div>
+      <div class="space-y-4 border border-border bg-card/40 p-6 text-sm text-muted-foreground">
+        <p>Telegram: <a href="https://t.me/minecraft_scp_anomaly" target="_blank" rel="noreferrer" class="text-destructive underline underline-offset-4 hover:text-foreground">t.me/minecraft_scp_anomaly</a></p>
+        <p>VK: <a href="https://vk.ru/club237937250" target="_blank" rel="noreferrer" class="text-destructive underline underline-offset-4 hover:text-foreground">vk.ru/club237937250</a></p>
+        <p>IP сервера: <span class="text-foreground/80">Скоро здесь</span></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 border-t border-border">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <span>Автор проекта: CreCherk</span>
+      <div class="flex gap-4">
+        <a href="https://t.me/minecraft_scp_anomaly" target="_blank" rel="noreferrer" class="hover:text-foreground">Telegram</a>
+        <a href="https://vk.ru/club237937250" target="_blank" rel="noreferrer" class="hover:text-foreground">VK</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Раскрытие / сворачивание карточек мини-игр
+  document.querySelectorAll('.expand-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('article');
+      if (!card) return;
+      var desc = card.querySelector('.mode-desc');
+      if (!desc) return;
+
+      var isClamped = desc.classList.contains('line-clamp-2');
+      if (isClamped) {
+        desc.classList.remove('line-clamp-2');
+        btn.textContent = 'Свернуть ▲';
+      } else {
+        desc.classList.add('line-clamp-2');
+        btn.textContent = 'Развернуть ▼';
+      }
+    });
+  });
+</script>
+</body>
+</html>
